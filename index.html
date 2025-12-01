@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficGuard AI</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 50%, #f0f4f8 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgb(189, 208, 248);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #4285f4;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #28a745;
+            border-radius: 50%;
+        }
+
+        .status-text {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .doc-link {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .doc-link:hover {
+            color: #1a1a1a;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: white;
+            color: #4285f4;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid #e3f2fd;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cards-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px 40px;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .card {
+            flex: 1;
+            max-width: 680px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .card-header.blue {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        .card-header.red {
+            background: linear-gradient(135deg, #dc2626 0%, #9333ea 100%);
+        }
+
+        .header-icon {
+            font-size: 1.8rem;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .launch-section {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .launch-section:hover {
+            border-color: #4285f4;
+            background: #f0f7ff;
+        }
+
+        .blue-card .launch-section:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .red-card .launch-section:hover {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .launch-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .blue-card .launch-icon {
+            color: #2563eb;
+        }
+
+        .red-card .launch-icon {
+            color: #dc2626;
+        }
+
+        .launch-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .blue-card .launch-text {
+            color: #2563eb;
+        }
+
+        .red-card .launch-text {
+            color: #dc2626;
+        }
+
+        .capabilities-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .section-title::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .capability-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .capability-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .capability-content h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .capability-content p {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .blue-card .stat-number {
+            color: #2563eb;
+        }
+
+        .red-card .stat-number {
+            color: #dc2626;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .access-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .red-card .access-button {
+            background: linear-gradient(135deg, #dc2626 0%, #9333ea 100%);
+        }
+
+        .access-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .red-card .access-button:hover {
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        @media (max-width: 968px) {
+            .cards-container {
+                flex-direction: column;
+            }
+
+            .card {
+                max-width: 100%;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <span>TrafficGuard AI</span>
+        </div>
+        <div class="nav-right">
+            <div class="status">
+                ● System <span class="status-text">Operational</span>
+            </div>
+            <a href="https://drive.google.com/file/d/1fl0LNSR3CbIFR1Eyv_8Sj91ySTeYAqdE/view?usp=sharing" class="doc-link">Documentation</a>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="badge">Next-Gen Traffic Enforcement</div>
+        <h1 class="hero-title">
+            TRAFFIC RULE<br>
+            <span class="highlight">VIOLATION DETECTOR</span>
+        </h1>
+        <p class="hero-subtitle">
+            Deploy advanced computer vision models to monitor traffic compliance in real-time. Select a module below to access the dashboard.
+        </p>
+    </div>
+
+    <div class="cards-container">
+        <!-- Two Wheeler Card -->
+        <div class="card blue-card">
+            <div class="card-header blue">
+                <div class="header-icon">🏍️</div>
+                <div class="header-content">
+                    <div class="header-tag">Live System</div>
+                    <div class="header-title">TWO WHEELER</div>
+                    <div class="header-subtitle">Helmet Violation Detection</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="launch-section" onclick="window.location.href='http://trafficviolationdetection-production.up.railway.app'">
+                    <div class="launch-icon">🏍️</div>
+                    <div class="launch-text">Launch TWO WHEELER</div>
+                </div>
+
+                <div class="capabilities-section">
+                    <div class="section-title">Key Capabilities:</div>
+                    <div class="capabilities-grid">
+                        <div class="capability-item">
+                            <div class="capability-icon">👁️</div>
+                            <div class="capability-content">
+                                <h4>Real-time Detection</h4>
+                                <p>Instant helmet violation alerts via YOLO detection</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">🔢</div>
+                            <div class="capability-content">
+                                <h4>License Plate OCR</h4>
+                                <p>Automatic number plate recognition (ANPR)</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">👥</div>
+                            <div class="capability-content">
+                                <h4>Multiple Rider Tracking</h4>
+                                <p>Track driver and pillion rider separately</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">ℹ️</div>
+                            <div class="capability-content">
+                                <h4>Violation Logging</h4>
+                                <p>Comprehensive violation records database</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Today's Violations</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Total Detections</div>
+                    </div>
+                </div>
+
+                <button class="access-button" onclick="window.location.href='http://trafficviolationdetection-production.up.railway.app'">
+                    Access System →
+                </button>
+            </div>
+        </div>
+
+        <!-- Four Wheeler Card -->
+        <div class="card red-card">
+            <div class="card-header red">
+                <div class="header-icon">🚗</div>
+                <div class="header-content">
+                    <div class="header-tag">Live System</div>
+                    <div class="header-title">FOUR WHEELER</div>
+                    <div class="header-subtitle">Red Light Violation Detection</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="launch-section" onclick="window.location.href='https://red-light-violation-detection.onrender.com/'">
+                    <div class="launch-icon">🚗</div>
+                    <div class="launch-text">Launch FOUR WHEELER</div>
+                </div>
+
+                <div class="capabilities-section">
+                    <div class="section-title">Key Capabilities:</div>
+                    <div class="capabilities-grid">
+                        <div class="capability-item">
+                            <div class="capability-icon">🚦</div>
+                            <div class="capability-content">
+                                <h4>Signal State Detection</h4>
+                                <p>Real-time traffic light state monitoring</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">📍</div>
+                            <div class="capability-content">
+                                <h4>Vehicle Tracking</h4>
+                                <p>Precise intersection crossing tracking</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">🔠</div>
+                            <div class="capability-content">
+                                <h4>Dual OCR Engine</h4>
+                                <p>Tesseract & EasyOCR integration for accuracy</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">🔔</div>
+                            <div class="capability-content">
+                                <h4>Real-time Alerts</h4>
+                                <p>Instant violation notifications to control center</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Today's Violations</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Total Detections</div>
+                    </div>
+                </div>
+
+                <button class="access-button" onclick="window.location.href='https://red-light-violation-detection.onrender.com/'">
+                    Access System →
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
